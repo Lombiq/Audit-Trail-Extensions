@@ -13,13 +13,13 @@ public class AuditTrailContentVersionNumberService : IAuditTrailContentVersionNu
 
     public AuditTrailContentVersionNumberService(ISession session) => _session = session;
 
-    public Task<int> GetLatestVersionNumberAsync(string contentItemId) =>
+    public Task<int> GetLatestVersionNumberAsync(string? contentItemId) =>
         _session
             .Query<AuditTrailEvent, AuditTrailEventIndex>(index =>
                 index.CorrelationId == contentItemId && index.Name == Saved)
             .CountAsync();
 
-    public async Task<SavedEvent> GetCurrentVersionAsync(
+    public async Task<SavedEvent?> GetCurrentVersionAsync(
         string contentItemId,
         string auditTrailEventId)
     {

@@ -18,14 +18,14 @@ public class SavedEvent
     public SavedEvent(AuditTrailEvent auditTrailEvent, int versionNumber)
     {
         AuditTrailEvent = auditTrailEvent;
-        ContentItem = auditTrailEvent?.GetOrCreate<ContentItem>(ContentAuditTrailEventConfiguration.Saved);
+        ContentItem = auditTrailEvent.GetOrCreate<ContentItem>(ContentAuditTrailEventConfiguration.Saved);
         VersionNumber = versionNumber;
     }
 
     /// <summary>
     /// Returns a link to <see cref="AuditTrailContentController.Display"/> with the right version number and event ID.
     /// </summary>
-    public string GenerateContentDetailLink(LinkGenerator linkGenerator, HttpContext httpContext) =>
+    public string? GenerateContentDetailLink(LinkGenerator linkGenerator, HttpContext httpContext) =>
         linkGenerator.GetUriByAction(
             httpContext,
             nameof(AuditTrailContentController.Display),
@@ -34,6 +34,6 @@ public class SavedEvent
             {
                 area = "OrchardCore.AuditTrail",
                 VersionNumber,
-                auditTrailEventId = AuditTrailEvent?.EventId,
+                auditTrailEventId = AuditTrailEvent.EventId,
             });
 }
