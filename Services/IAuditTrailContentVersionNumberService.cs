@@ -14,13 +14,13 @@ public interface IAuditTrailContentVersionNumberService
     /// <summary>
     /// Returns the current largest version number for the content item.
     /// </summary>
-    Task<int> GetLatestVersionNumberAsync(string contentItemId);
+    Task<int> GetLatestVersionNumberAsync(string? contentItemId);
 
     /// <summary>
     /// Returns the version number and its content of a specific version as of the event identified by the given
     /// <paramref name="auditTrailEventId"/>.
     /// </summary>
-    public Task<SavedEvent> GetCurrentVersionAsync(
+    Task<SavedEvent?> GetCurrentVersionAsync(
         string contentItemId,
         string auditTrailEventId);
 }
@@ -29,6 +29,6 @@ public static class ContentVersionNumberServiceExtensions
 {
     public static Task<int> GetLatestVersionNumberAsync(
         this IAuditTrailContentVersionNumberService service,
-        IContent content) =>
+        IContent? content) =>
         service.GetLatestVersionNumberAsync(content?.ContentItem?.ContentItemId);
 }
